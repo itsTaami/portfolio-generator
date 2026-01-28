@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import PersonalInfoForm from "@/components/forms/PersonalInfoForm";
 import SkillsForm from "@/components/forms/SkillsForm";
 import ProjectsForm from "@/components/forms/ProjectsForm";
 import ContactForm from "@/components/forms/ContactForm";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { usePortfolio } from "@/context/PortfolioContext";
 
 const tabs = [
@@ -63,9 +65,24 @@ const TabIcon = ({ icon }) => {
   );
 };
 
-export default function CreatePage() {
+function CreatePageContent() {
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState("personal");
+  const [showResetDialog, setShowResetDialog] = useState(false);
   const { resetPortfolio } = usePortfolio();
+
+  // Set active tab from URL parameter on load
+  useEffect(() => {
+    const tabParam = searchParams.get("tab");
+    if (tabParam && tabs.some((t) => t.id === tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [searchParams]);
+
+  const handleReset = () => {
+    resetPortfolio();
+    setShowResetDialog(false);
+  };
 
   const renderForm = () => {
     switch (activeTab) {
@@ -92,7 +109,7 @@ export default function CreatePage() {
           </Link>
           <div className="flex gap-4">
             <button
-              onClick={resetPortfolio}
+              onClick={() => setShowResetDialog(true)}
               className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
             >
               Reset
@@ -207,6 +224,23 @@ export default function CreatePage() {
           </div>
         </div>
       </div>
+
+      {/* Reset Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={showResetDialog}
+        title="Reset Portfolio"
+        message="Are you sure you want to reset all your portfolio data? This action cannot be undone."
+        onConfirm={handleReset}
+        onCancel={() => setShowResetDialog(false)}
+      />
     </div>
+  );
+}
+
+export default function CreatePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-100 flex items-center justify-center">Loading...</div>}>
+      <CreatePageContent />
+    </Suspense>
   );
 }

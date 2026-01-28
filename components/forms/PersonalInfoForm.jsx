@@ -1,14 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { fileToBase64 } from "@/lib/utils";
 import Input, { TextArea } from "@/components/ui/Input";
-import Button from "@/components/ui/Button";
+
+const themeOptions = [
+  { id: "purple", label: "Purple", color: "#9333ea" },
+  { id: "blue", label: "Blue", color: "#2563eb" },
+  { id: "green", label: "Green", color: "#16a34a" },
+  { id: "orange", label: "Orange", color: "#ea580c" },
+  { id: "pink", label: "Pink", color: "#db2777" },
+];
 
 export default function PersonalInfoForm() {
-  const { portfolio, updatePersonal } = usePortfolio();
+  const { portfolio, updatePersonal, updateTheme } = usePortfolio();
   const [formData, setFormData] = useState(portfolio.personal);
+
+  useEffect(() => {
+    setFormData(portfolio.personal);
+  }, [portfolio.personal]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -88,10 +99,11 @@ export default function PersonalInfoForm() {
                 className="hidden"
                 id="profile-upload"
               />
-              <label htmlFor="profile-upload">
-                <Button as="span" variant="outline" size="sm" className="cursor-pointer">
-                  Upload Photo
-                </Button>
+              <label
+                htmlFor="profile-upload"
+                className="inline-flex items-center justify-center px-4 py-2 border-2 border-blue-600 text-blue-600 rounded-lg font-medium cursor-pointer hover:bg-blue-50 transition-colors"
+              >
+                Upload Photo
               </label>
             </div>
           </div>
@@ -121,6 +133,49 @@ export default function PersonalInfoForm() {
           placeholder="Write a short description about yourself, your experience, and what you're passionate about..."
           rows={5}
         />
+
+        {/* Theme Selector */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Portfolio Theme
+          </label>
+          <div className="flex flex-wrap gap-3">
+            {themeOptions.map((theme) => (
+              <button
+                key={theme.id}
+                onClick={() => updateTheme(theme.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg border-2 transition-all ${
+                  portfolio.theme === theme.id
+                    ? "border-gray-800 bg-gray-50"
+                    : "border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                <span
+                  className="w-5 h-5 rounded-full"
+                  style={{ backgroundColor: theme.color }}
+                />
+                <span className="text-sm font-medium text-gray-700">
+                  {theme.label}
+                </span>
+                {portfolio.theme === theme.id && (
+                  <svg
+                    className="w-4 h-4 text-green-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

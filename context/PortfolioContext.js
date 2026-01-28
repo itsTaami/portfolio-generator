@@ -20,27 +20,33 @@ const defaultPortfolio = {
     github: "",
     twitter: "",
   },
+  theme: "purple",
 };
 
 export function PortfolioProvider({ children }) {
   const [portfolio, setPortfolio] = useState(defaultPortfolio);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   // Load from localStorage on mount
   useEffect(() => {
     const saved = localStorage.getItem("portfolio");
     if (saved) {
       try {
-        setPortfolio(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        setPortfolio(parsed);
       } catch (e) {
         console.error("Failed to load portfolio from storage");
       }
     }
+    setIsLoaded(true);
   }, []);
 
-  // Save to localStorage on change
+  // Save to localStorage on change (only after initial load)
   useEffect(() => {
-    localStorage.setItem("portfolio", JSON.stringify(portfolio));
-  }, [portfolio]);
+    if (isLoaded) {
+      localStorage.setItem("portfolio", JSON.stringify(portfolio));
+    }
+  }, [portfolio, isLoaded]);
 
   const updatePersonal = (data) => {
     setPortfolio((prev) => ({
@@ -77,10 +83,26 @@ export function PortfolioProvider({ children }) {
     }));
   };
 
+  const updateProject = (id, data) => {
+    setPortfolio((prev) => ({
+      ...prev,
+      projects: prev.projects.map((p) =>
+        p.id === id ? { ...p, ...data } : p
+      ),
+    }));
+  };
+
   const updateContact = (data) => {
     setPortfolio((prev) => ({
       ...prev,
       contact: { ...prev.contact, ...data },
+    }));
+  };
+
+  const updateTheme = (theme) => {
+    setPortfolio((prev) => ({
+      ...prev,
+      theme,
     }));
   };
 
@@ -93,12 +115,15 @@ export function PortfolioProvider({ children }) {
     <PortfolioContext.Provider
       value={{
         portfolio,
+        isLoaded,
         updatePersonal,
         addSkill,
         removeSkill,
         addProject,
         removeProject,
+        updateProject,
         updateContact,
+        updateTheme,
         resetPortfolio,
       }}
     >

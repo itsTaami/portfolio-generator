@@ -3,38 +3,58 @@
 import { usePortfolio } from "@/context/PortfolioContext";
 
 export default function SkillsSection() {
-  const { portfolio } = usePortfolio();
+  const { portfolio, isLoaded } = usePortfolio();
   const { skills } = portfolio;
 
-  if (skills.length === 0) {
+  if (!isLoaded || skills.length === 0) {
     return null;
   }
 
+  // Group skills by category
+  const groupedSkills = skills.reduce((acc, skill) => {
+    const category = skill.category || "Other";
+    if (!acc[category]) {
+      acc[category] = [];
+    }
+    acc[category].push(skill);
+    return acc;
+  }, {});
+
+  const categoryOrder = ["Frontend", "Backend", "Database", "DevOps & Tools", "Mobile", "Other"];
+  const sortedCategories = Object.keys(groupedSkills).sort((a, b) => {
+    const indexA = categoryOrder.indexOf(a);
+    const indexB = categoryOrder.indexOf(b);
+    if (indexA === -1 && indexB === -1) return a.localeCompare(b);
+    if (indexA === -1) return 1;
+    if (indexB === -1) return -1;
+    return indexA - indexB;
+  });
+
   return (
-    <section id="skills" className="py-20 px-6 bg-gray-50">
+    <section id="skills" className="py-20 px-6 relative z-10">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-4">
           Skills
         </h2>
-        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+        <p className="text-gray-300 text-center mb-12 max-w-2xl mx-auto">
           Technologies and tools I work with
         </p>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {skills.map((skill) => (
-            <div
-              key={skill.id}
-              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
-            >
-              <div className="flex justify-between mb-2">
-                <span className="font-semibold text-gray-800">{skill.name}</span>
-                <span className="text-blue-600 font-medium">{skill.level}%</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-3">
-                <div
-                  className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-500"
-                  style={{ width: `${skill.level}%` }}
-                />
+        <div className="space-y-8">
+          {sortedCategories.map((category) => (
+            <div key={category}>
+              <h3 className="text-lg font-semibold mb-4 text-center" style={{ color: "var(--theme-primary-light)" }}>
+                {category}
+              </h3>
+              <div className="flex flex-wrap justify-center gap-3">
+                {groupedSkills[category].map((skill) => (
+                  <span
+                    key={skill.id}
+                    className="px-5 py-3 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-all text-white font-medium border border-white/20 hover:border-white/40"
+                  >
+                    {skill.name}
+                  </span>
+                ))}
               </div>
             </div>
           ))}
