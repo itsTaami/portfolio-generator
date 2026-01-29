@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import PersonalInfoForm from "@/components/forms/PersonalInfoForm";
@@ -67,17 +67,11 @@ const TabIcon = ({ icon }) => {
 
 function CreatePageContent() {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState("personal");
+  const tabParam = searchParams.get("tab");
+  const initialTab = tabParam && tabs.some((t) => t.id === tabParam) ? tabParam : "personal";
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [showResetDialog, setShowResetDialog] = useState(false);
   const { resetPortfolio } = usePortfolio();
-
-  // Set active tab from URL parameter on load
-  useEffect(() => {
-    const tabParam = searchParams.get("tab");
-    if (tabParam && tabs.some((t) => t.id === tabParam)) {
-      setActiveTab(tabParam);
-    }
-  }, [searchParams]);
 
   const handleReset = () => {
     resetPortfolio();

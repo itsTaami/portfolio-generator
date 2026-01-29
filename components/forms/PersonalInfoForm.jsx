@@ -1,21 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { fileToBase64 } from "@/lib/utils";
 import Input, { TextArea } from "@/components/ui/Input";
 
 export default function PersonalInfoForm() {
   const { portfolio, updatePersonal } = usePortfolio();
-  const [formData, setFormData] = useState(portfolio.personal);
-
-  useEffect(() => {
-    setFormData(portfolio.personal);
-  }, [portfolio.personal]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
     updatePersonal({ [name]: value });
   };
 
@@ -24,7 +17,6 @@ export default function PersonalInfoForm() {
     if (file) {
       try {
         const base64 = await fileToBase64(file);
-        setFormData((prev) => ({ ...prev, image: base64 }));
         updatePersonal({ image: base64 });
       } catch (error) {
         console.error("Error uploading image:", error);
@@ -33,7 +25,6 @@ export default function PersonalInfoForm() {
   };
 
   const removeImage = () => {
-    setFormData((prev) => ({ ...prev, image: null }));
     updatePersonal({ image: null });
   };
 
@@ -52,10 +43,10 @@ export default function PersonalInfoForm() {
             Profile Picture
           </label>
           <div className="flex items-center gap-4">
-            {formData.image ? (
+            {portfolio.personal.image ? (
               <div className="relative">
                 <img
-                  src={formData.image}
+                  src={portfolio.personal.image}
                   alt="Profile preview"
                   className="w-24 h-24 rounded-full object-cover border-2 border-gray-200"
                 />
@@ -104,7 +95,7 @@ export default function PersonalInfoForm() {
         <Input
           label="Full Name"
           name="name"
-          value={formData.name}
+          value={portfolio.personal.name}
           onChange={handleChange}
           placeholder="John Doe"
         />
@@ -112,7 +103,7 @@ export default function PersonalInfoForm() {
         <Input
           label="Professional Title"
           name="title"
-          value={formData.title}
+          value={portfolio.personal.title}
           onChange={handleChange}
           placeholder="Full Stack Developer"
         />
@@ -120,7 +111,7 @@ export default function PersonalInfoForm() {
         <TextArea
           label="Bio"
           name="bio"
-          value={formData.bio}
+          value={portfolio.personal.bio}
           onChange={handleChange}
           placeholder="Write a short description about yourself, your experience, and what you're passionate about..."
           rows={5}

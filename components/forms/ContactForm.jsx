@@ -1,20 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import Input from "@/components/ui/Input";
 
 export default function ContactForm() {
   const { portfolio, updateContact } = usePortfolio();
-  const [formData, setFormData] = useState(portfolio.contact);
-
-  useEffect(() => {
-    setFormData(portfolio.contact);
-  }, [portfolio.contact]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
     updateContact({ [name]: value });
   };
 
@@ -31,7 +24,7 @@ export default function ContactForm() {
           label="Email Address"
           type="email"
           name="email"
-          value={formData.email}
+          value={portfolio.contact.email}
           onChange={handleChange}
           placeholder="john@example.com"
         />
@@ -40,7 +33,7 @@ export default function ContactForm() {
           label="Phone Number"
           type="tel"
           name="phone"
-          value={formData.phone}
+          value={portfolio.contact.phone}
           onChange={handleChange}
           placeholder="+1 (555) 123-4567"
         />
@@ -63,7 +56,7 @@ export default function ContactForm() {
               </div>
               <Input
                 name="linkedin"
-                value={formData.linkedin}
+                value={portfolio.contact.linkedin}
                 onChange={handleChange}
                 placeholder="https://linkedin.com/in/yourprofile"
                 className="flex-1"
@@ -82,7 +75,7 @@ export default function ContactForm() {
               </div>
               <Input
                 name="github"
-                value={formData.github}
+                value={portfolio.contact.github}
                 onChange={handleChange}
                 placeholder="https://github.com/yourusername"
                 className="flex-1"
@@ -101,7 +94,7 @@ export default function ContactForm() {
               </div>
               <Input
                 name="twitter"
-                value={formData.twitter}
+                value={portfolio.contact.twitter}
                 onChange={handleChange}
                 placeholder="https://twitter.com/yourhandle"
                 className="flex-1"
