@@ -2,42 +2,12 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --theme-primary: #9333ea;
-  --theme-primary-light: #a855f7;
-  --theme-primary-dark: #7e22ce;
+  --foreground: #000000;
+  --primary: #dc2626;
+  --primary-dark: #b91c1c;
+  --accent-blue: #2563eb;
+  --accent-blue-light: #3b82f6;
   color-scheme: light;
-}
-
-/* Theme variations */
-[data-theme="purple"] {
-  --theme-primary: #9333ea;
-  --theme-primary-light: #a855f7;
-  --theme-primary-dark: #7e22ce;
-}
-
-[data-theme="blue"] {
-  --theme-primary: #2563eb;
-  --theme-primary-light: #3b82f6;
-  --theme-primary-dark: #1d4ed8;
-}
-
-[data-theme="green"] {
-  --theme-primary: #16a34a;
-  --theme-primary-light: #22c55e;
-  --theme-primary-dark: #15803d;
-}
-
-[data-theme="orange"] {
-  --theme-primary: #ea580c;
-  --theme-primary-light: #f97316;
-  --theme-primary-dark: #c2410c;
-}
-
-[data-theme="pink"] {
-  --theme-primary: #db2777;
-  --theme-primary-light: #ec4899;
-  --theme-primary-dark: #be185d;
 }
 
 html {
@@ -65,23 +35,11 @@ textarea::placeholder {
   -webkit-text-fill-color: #9ca3af !important;
 }
 
-/* Theme-aware classes for portfolio preview */
-.theme-bg {
-  background-color: var(--theme-primary);
-}
-
-.theme-bg-light {
-  background-color: var(--theme-primary-light);
-}
-
-.theme-text {
-  color: var(--theme-primary);
-}
-
-.theme-border {
-  border-color: var(--theme-primary);
-}
-
-.theme-gradient {
-  background: linear-gradient(135deg, var(--theme-primary-dark), var(--theme-primary));
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }

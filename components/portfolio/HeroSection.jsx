@@ -14,11 +14,11 @@ export default function HeroSection() {
         <div className="flex-1 z-10">
           <h1 className="text-4xl md:text-5xl font-bold text-black mb-2">
             Hello, My name is{" "}
-            <span className="text-white">{name || "Your Name"}</span>
+            <span className="text-red-500">{name || "Your Name"}</span>
           </h1>
           <h1 className="text-4xl md:text-5xl font-bold text-black mb-6">
             I am{" "}
-            <span className="text-white">
+            <span className="text-red-500">
               <Typewriter
                 words={[title || "Full Stack Developer", "Web Developer", "Software Engineer"]}
                 loop={true}
@@ -32,7 +32,7 @@ export default function HeroSection() {
           </h1>
 
           {bio && (
-            <p className="text-lg text-gray-200 mb-6 max-w-lg">
+            <p className="text-lg text-gray-600 mb-6 max-w-lg">
               {bio}
             </p>
           )}
@@ -45,13 +45,13 @@ export default function HeroSection() {
             <div
               className="w-[320px] h-[320px] md:w-[420px] md:h-[420px] rounded-full"
               style={{
-                background: "conic-gradient(#1e2128, #ffffff, #743ff1, #4801ff)",
+                background: "conic-gradient(#1d4ed8, #3b82f6, #60a5fa, #2563eb)",
                 animation: "spin 3s linear infinite"
               }}
             />
 
             {/* Profile Image */}
-            <div className="absolute w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full overflow-hidden bg-[#4801ff]">
+            <div className="absolute w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full overflow-hidden bg-blue-600">
               {image ? (
                 <img
                   src={image}
@@ -59,7 +59,7 @@ export default function HeroSection() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-400 to-purple-600">
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-blue-700">
                   <svg
                     className="w-32 h-32 text-white/60"
                     fill="none"
@@ -79,18 +79,6 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-
-      {/* Add keyframes for rotation */}
-      <style jsx global>{`
-        @keyframes spin {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-      `}</style>
     </section>
   );
 }

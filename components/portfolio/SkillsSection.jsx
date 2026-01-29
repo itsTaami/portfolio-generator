@@ -33,24 +33,24 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="py-20 px-6 relative z-10">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-black mb-4">
           Skills
         </h2>
-        <p className="text-gray-300 text-center mb-12 max-w-2xl mx-auto">
+        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
           Technologies and tools I work with
         </p>
 
         <div className="space-y-8">
           {sortedCategories.map((category) => (
             <div key={category}>
-              <h3 className="text-lg font-semibold mb-4 text-center" style={{ color: "var(--theme-primary-light)" }}>
+              <h3 className="text-lg font-semibold mb-4 text-center text-black">
                 {category}
               </h3>
               <div className="flex flex-wrap justify-center gap-3">
                 {groupedSkills[category].map((skill) => (
                   <span
                     key={skill.id}
-                    className="px-5 py-3 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-all text-white font-medium border border-white/20 hover:border-white/40"
+                    className="px-5 py-3 bg-blue-600 rounded-xl hover:bg-blue-700 transition-all text-white font-medium"
                   >
                     {skill.name}
                   </span>

@@ -10,23 +10,23 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="py-20 px-6 relative z-10">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-black mb-4">
           Projects
         </h2>
-        <p className="text-gray-300 text-center mb-12 max-w-2xl mx-auto">
+        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
           Some of my recent work
         </p>
 
         {!isLoaded ? (
           <div className="text-center py-16">
-            <p className="text-gray-300">Loading...</p>
+            <p className="text-gray-600">Loading...</p>
           </div>
         ) : projects.length === 0 ? (
-          <div className="text-center py-16 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-            <p className="text-gray-300 mb-4">No projects added yet</p>
+          <div className="text-center py-16 bg-gray-100 rounded-xl border border-gray-200">
+            <p className="text-gray-600 mb-4">No projects added yet</p>
             <Link
               href="/create?tab=projects"
-              className="inline-flex items-center gap-2 px-6 py-3 theme-bg text-white rounded-lg font-medium hover:opacity-90 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors"
             >
               <svg
                 className="w-5 h-5"
@@ -50,7 +50,7 @@ export default function ProjectsSection() {
               {projects.map((project) => (
                 <div
                   key={project.id}
-                  className="bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden hover:bg-white/20 transition-all border border-white/20 hover:border-white/40"
+                  className="bg-gray-100 rounded-xl overflow-hidden hover:bg-gray-200 transition-all border border-gray-200 hover:border-gray-300 shadow-sm"
                 >
                   {project.image ? (
                     <img
@@ -59,7 +59,7 @@ export default function ProjectsSection() {
                       className="w-full h-48 object-cover"
                     />
                   ) : (
-                    <div className="w-full h-48 theme-gradient flex items-center justify-center">
+                    <div className="w-full h-48 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
                       <svg
                         className="w-16 h-16 text-white/60"
                         fill="none"
@@ -77,10 +77,10 @@ export default function ProjectsSection() {
                   )}
 
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-white mb-2">
+                    <h3 className="text-xl font-bold text-black mb-2">
                       {project.title}
                     </h3>
-                    <p className="text-gray-300 mb-4 line-clamp-3">
+                    <p className="text-gray-600 mb-4 line-clamp-3">
                       {project.description}
                     </p>
 
@@ -89,7 +89,7 @@ export default function ProjectsSection() {
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2 py-1 bg-purple-500/30 text-purple-200 rounded text-xs font-medium"
+                            className="px-2 py-1 bg-red-100 text-red-600 rounded text-xs font-medium"
                           >
                             {tag}
                           </span>
@@ -103,7 +103,7 @@ export default function ProjectsSection() {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2 px-4 py-2 theme-bg text-white rounded-lg text-sm font-medium hover:opacity-90 transition-colors"
+                          className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors"
                         >
                           <svg
                             className="w-4 h-4"
@@ -126,7 +126,7 @@ export default function ProjectsSection() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2 px-4 py-2 bg-white/20 text-white rounded-lg text-sm font-medium hover:bg-white/30 transition-colors"
+                          className="flex items-center gap-2 px-4 py-2 bg-gray-200 text-black rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors"
                         >
                           <svg
                             className="w-4 h-4"
@@ -148,7 +148,7 @@ export default function ProjectsSection() {
             <div className="text-center mt-8">
               <Link
                 href="/create?tab=projects"
-                className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white/40 text-white rounded-lg font-medium hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 border-2 border-gray-300 text-black rounded-lg font-medium hover:bg-gray-100 transition-colors"
               >
                 <svg
                   className="w-5 h-5"

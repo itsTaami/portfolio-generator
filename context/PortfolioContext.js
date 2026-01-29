@@ -20,31 +20,39 @@ const defaultPortfolio = {
     github: "",
     twitter: "",
   },
-  theme: "purple",
 };
 
 export function PortfolioProvider({ children }) {
   const [portfolio, setPortfolio] = useState(defaultPortfolio);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load from localStorage on mount
+  // Load from JSON file on mount
   useEffect(() => {
-    const saved = localStorage.getItem("portfolio");
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setPortfolio(parsed);
-      } catch (e) {
-        console.error("Failed to load portfolio from storage");
-      }
-    }
-    setIsLoaded(true);
+    fetch("/api/portfolio")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && !data.error) {
+          setPortfolio(data);
+        }
+      })
+      .catch((e) => {
+        console.error("Failed to load portfolio from file");
+      })
+      .finally(() => {
+        setIsLoaded(true);
+      });
   }, []);
 
-  // Save to localStorage on change (only after initial load)
+  // Save to JSON file on change (only after initial load)
   useEffect(() => {
     if (isLoaded) {
-      localStorage.setItem("portfolio", JSON.stringify(portfolio));
+      fetch("/api/portfolio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(portfolio),
+      }).catch((e) => {
+        console.error("Failed to save portfolio to file");
+      });
     }
   }, [portfolio, isLoaded]);
 
@@ -99,16 +107,8 @@ export function PortfolioProvider({ children }) {
     }));
   };
 
-  const updateTheme = (theme) => {
-    setPortfolio((prev) => ({
-      ...prev,
-      theme,
-    }));
-  };
-
   const resetPortfolio = () => {
     setPortfolio(defaultPortfolio);
-    localStorage.removeItem("portfolio");
   };
 
   return (
@@ -123,7 +123,6 @@ export function PortfolioProvider({ children }) {
         removeProject,
         updateProject,
         updateContact,
-        updateTheme,
         resetPortfolio,
       }}
     >

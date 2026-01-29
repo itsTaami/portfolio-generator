@@ -49,10 +49,10 @@ export default function NavBar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 bg-black/20 backdrop-blur-md border-b border-white/10">
+    <nav className="fixed top-0 left-0 right-0 z-40 bg-gray-200/70 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          <span className="text-white font-bold text-lg">
+          <span className="text-black font-bold text-lg">
             {portfolio.personal.name || "Portfolio"}
           </span>
 
@@ -63,8 +63,8 @@ export default function NavBar() {
                 onClick={() => scrollToSection(section.id)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   activeSection === section.id
-                    ? "bg-white/20 text-white"
-                    : "text-gray-300 hover:text-white hover:bg-white/10"
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-700 hover:text-black hover:bg-gray-100"
                 }`}
               >
                 {section.label}

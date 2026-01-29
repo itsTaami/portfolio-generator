@@ -19,7 +19,7 @@ const ParticlesComponent = () => {
     () => ({
       background: {
         color: {
-          value: "#4801ff",
+          value: "#ffffff",
         },
       },
       fullScreen: {
@@ -50,10 +50,10 @@ const ParticlesComponent = () => {
       },
       particles: {
         color: {
-          value: "#ffffff",
+          value: "#2563eb",
         },
         links: {
-          color: "#ffffff",
+          color: "#2563eb",
           distance: 150,
           enable: true,
           opacity: 0.5,
